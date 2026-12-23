@@ -74,10 +74,16 @@ Open browser to: `http://localhost:5173`
 
 ### Backend won't start
 **Error:** `Address already in use`  
-**Fix:** Port 8084 is taken, usually by the other backend. Stop it, or change `PORT` in `server.py` / the `PORT` env var for `backend/main.py`.
+**Fix:** Port 8084 is taken, usually by the other backend. Stop it and allow about a minute for the port to be released, or change `PORT` in `server.py` / the `PORT` env var for `backend/main.py`.
 
 **Error:** `ModuleNotFoundError: No module named 'pypdf'`  
 **Fix:** Run `pip install -r requirements.txt`
+
+### Submit returns 500
+Both backends fail on every submission as of 2026-12-23. `python test_pdf_gen.py` still generates a PDF.
+
+- **`server.py`:** `name 'family_data' is not defined`. The variable is read but never assigned. Fix the invented applicant data in the same change (hard-coded email and date of birth, random family ID numbers); the crash is what currently stops it reaching an application.
+- **`backend/main.py`:** `No /AcroForm dictionary in PDF`. `append_pages_from_reader()` drops the form. Copying the form fixes the crash, but only 14 of the 45 names in `backend/pdf_fill/mapping.json` exist in the template, so the mapping needs redoing too.
 
 ### Submit returns 404
 **Cause:** The running backend does not serve the UI's endpoint (see the Step 1 table).
@@ -111,6 +117,9 @@ python server.py
 Then open `index.html` directly in browser (uses simple HTML/CSS/JS)
 
 ## Learnings
+
+### 2026-12-23
+- Ran both backends end to end: each starts and returns 500 on submit (see Troubleshooting).
 
 ### 2026-09-29
 - The two backends serve different endpoints on the same port. Pick the backend by the UI's endpoint (Step 1 table).

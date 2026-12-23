@@ -15,4 +15,4 @@ Every flow collects what `execution/validate_application_data.py` checks:
 Also collect marital status and beneficiaries (name, ID, relationship, share %). `execution/application_form.py` maps them.
 
 Gate every PDF fill: `python execution/validate_application_data.py <data.json>`, and proceed only on exit 0.
-Leave missing values empty so the validator catches them. `server.py` currently substitutes placeholder bank details; point this out whenever you touch that code.
+Leave missing values empty so the validator catches them. `server.py` currently hard-codes the email and date of birth, and invents missing bank details and family ID numbers; point this out whenever you touch that code.

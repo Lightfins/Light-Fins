@@ -28,7 +28,7 @@
 | 7 | Address | "What is your physical address?" | Street, suburb, city, postal code. |
 | 8 | Income | "What is your source of income?" | Salary / Self-employed / Pension / Other. |
 | 9 | Principal cover | "How much funeral cover do you want for yourself?" | Offer exactly `get_available_covers('principal')`. |
-| 10 | Additional lives | Spouse → children (loop) → parents/wider family | Per life: name, ID or DOB, gender, relationship, cover from `get_available_covers(category)`. `validate_eligibility` each. |
+| 10 | Additional lives | Spouse → children (loop) → parents/wider family | Per life: name, ID or DOB, gender, relationship, cover from `get_available_covers(category)`, up to R40,000 for parents/wider family aged 76+. `validate_eligibility` each. |
 | 11 | Previous cover | "Do you currently have, or have you previously had, funeral cover?" | Yes → insurer, policy number, start date; apply the waiting-period waiver. |
 | 12 | Quote | "Your total monthly premium is **R{total}**. Total cover: R{cover}. Waiting period: {6 months / waived}. Would you like to proceed?" | `calculate_total_premium`. Accept → continue. Cancel → close the session. |
 | 13 | Beneficiaries | "Who should receive the payout?" | Name, ID, relationship, share %; shares total 100%. |
@@ -53,6 +53,9 @@ Then show: "Thank you. Your application has been sent for review. We will contac
 ---
 
 ## Learnings
+
+### 2026-12-23
+- Parents and wider family aged 76+ have no R50,000 rate, but `get_available_covers()` lists it and the engine quotes the R40,000 premium.
 
 ### 2026-09-29
 - Cover options come from `get_available_covers()`. The old hard-coded list offered R75,000, which has no rate row, so the engine quietly quoted the R100,000 premium.

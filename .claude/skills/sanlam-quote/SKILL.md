@@ -4,7 +4,7 @@ description: Price Sanlam funeral cover with the pricing engine. Use when quotin
 ---
 `execution/pricing_engine.py` is the single source of truth for prices.
 
-- Cover options: `get_available_covers(category)`. Offer exactly these amounts.
+- Cover options: `get_available_covers(category)`. Offer exactly these amounts, except for parents and wider family aged 76 or over: offer them up to R40,000. They have no R50,000 rate, yet the function lists R50,000 and the engine then quotes the R40,000 premium.
 - Eligibility, per life: `validate_eligibility(age, category, cover)`. Refer the application on `False`.
 - Quote: `calculate_total_premium(lives, plan)`, where `plan` is `'value'` or `'all_in_one'`. Show `total`; it already applies the plan minimum.
 - Numbers in copy come from `AGE_LIMITS`, `COVER_LIMITS`, `MIN_PREMIUMS`.

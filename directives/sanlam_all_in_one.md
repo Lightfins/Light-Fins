@@ -37,7 +37,7 @@ Collect: Consent, Name, Age, ID, Gender, Contact, Address, Income.
 **Flow:** Ask per category (Spouse → Children → Parents → Wider).
 - **Spouse**: Max 1.
 - **Children**: Max 8. Enforce legislative limits based on age (R20k <6y, R50k 6-14y).
-- **Parents/Wider**: Max 50k Funeral/Monthly expense.
+- **Parents/Wider**: Max 50k Funeral/Monthly expense (40k funeral from age 76, which has no 50k rate).
 
 ### STEP 10: SPECIAL FEATURES
 **Ask:** "The All-in-One includes premium features. Which would you like to activate?"

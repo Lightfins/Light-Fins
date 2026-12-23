@@ -59,7 +59,7 @@ PDF Filling (fill_sanlam_pdf.py)
 Output PDF
 ```
 
-**Status:** `server.py` calls `fill_sanlam_pdf.py` directly today. Run `validate_application_data.py` yourself before filling until the server wires it in.
+**Status:** both web backends currently fail before producing a PDF (see `directives/run_sanlam_app.md`, "Submit returns 500"). The command-line scripts on this page work. `server.py` is written to call `fill_sanlam_pdf.py` without validating. Run `validate_application_data.py` yourself before filling until the server wires it in.
 
 **Second pipeline:** the Wizard UI uses `backend/main.py` → `backend/pdf_service.py`, with template `backend/assets/TR4407-…ELECTRONIC upd.pdf` and mapping `backend/pdf_fill/mapping.json` (`{"key": {"pypdf_name": …}}` format). Edit the mapping that belongs to the pipeline you are changing.
 
