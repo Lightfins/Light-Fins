@@ -18,7 +18,10 @@ const ReviewSubmit = ({ onPrev, data }) => {
 
             console.log('Response status:', response.status); // Debug log
 
-            if (!response.ok) throw new Error('Failed to generate PDF');
+            if (!response.ok) {
+                const { detail } = await response.json().catch(() => ({}));
+                throw new Error(typeof detail === 'string' ? detail : 'Failed to generate PDF');
+            }
 
             const blob = await response.blob();
             const url = window.URL.createObjectURL(blob);

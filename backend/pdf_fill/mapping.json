@@ -3,25 +3,45 @@
         "pypdf_name": "Title"
     },
     "policyholder.surname": {
-        "pypdf_name": "Surname"
+        "pypdf_name": "undefined_12"
     },
     "policyholder.firstNames": {
-        "pypdf_name": "First names"
+        "pypdf_name": "undefined_11"
     },
     "policyholder.idNumber": {
-        "pypdf_name": "ID Number"
+        "pypdf_name": "D",
+        "format": "digits"
     },
     "policyholder.birthDate": {
-        "pypdf_name": "Date of birth"
+        "pypdf_name": "Policyholder",
+        "format": "date"
     },
     "policyholder.gender": {
-        "pypdf_name": "Gender"
+        "pypdf_name": "Group021",
+        "choices": {
+            "M": "/Choice1",
+            "F": "/Choice2"
+        }
     },
     "policyholder.maritalStatus": {
-        "pypdf_name": "Marital status"
+        "pypdf_name": "Group022",
+        "choices": {
+            "Single": "/Choice1",
+            "Married": "/Choice2",
+            "Divorced": "/Choice3",
+            "Widowed": "/Choice4",
+            "Separated": "/Choice5"
+        }
     },
     "policyholder.ethnicity": {
-        "pypdf_name": "Ethnicity"
+        "pypdf_name": "Group020",
+        "choices": {
+            "White": "/Choice1",
+            "Black African": "/Choice2",
+            "Coloured": "/Choice3",
+            "Indian": "/Choice4",
+            "Other": "/Choice5"
+        }
     },
     "policyholder.countryOfBirth": {
         "pypdf_name": "Country of birth"
@@ -33,7 +53,8 @@
         "pypdf_name": "Nationality"
     },
     "policyholder.telephoneNumbers.cellphone": {
-        "pypdf_name": "Cell phone number"
+        "pypdf_name": "Cellphone",
+        "format": "phone"
     },
     "policyholder.telephoneNumbers.email": {
         "pypdf_name": "Email"
@@ -45,93 +66,344 @@
         "pypdf_name": "StreetBoxBag"
     },
     "policyholder.postalAddress.suburb": {
-        "pypdf_name": "Suburb"
+        "pypdf_name": "Postal Code"
     },
     "policyholder.postalAddress.postalCode": {
-        "pypdf_name": "Postal code"
+        "pypdf_name": "undefined_15"
     },
     "policyholder.postalAddress.city": {
-        "pypdf_name": "City"
-    },
-    "policyholder.postalAddress.province": {
         "pypdf_name": "Province"
     },
-    "livesCovered.spouse.surname": {
-        "pypdf_name": "Surname_2"
+    "policyholder.postalAddress.province": {
+        "pypdf_name": "undefined_16"
+    },
+    "complianceChecklist.advice.q2a_policyNameAndType": {
+        "pypdf_name": "Group008",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
+    },
+    "complianceChecklist.advice.q2b_premium": {
+        "pypdf_name": "Group009",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
+    },
+    "complianceChecklist.advice.q2c_benefitsLimitations": {
+        "pypdf_name": "Group010",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
+    },
+    "complianceChecklist.advice.q2d_qualifyingPeriod": {
+        "pypdf_name": "Group011",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
+    },
+    "complianceChecklist.advice.q2e_whoCanBeCovered": {
+        "pypdf_name": "Group012",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
+    },
+    "complianceChecklist.advice.q2f_commissionDisclosure": {
+        "pypdf_name": "Group013",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
+    },
+    "complianceChecklist.advice.q2g_coolingPeriod60Days": {
+        "pypdf_name": "Group014",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
+    },
+    "complianceChecklist.advice.q2h_claimProcedure": {
+        "pypdf_name": "Group015",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
+    },
+    "complianceChecklist.advice.q2i_insurerRegisteredNameAddress": {
+        "pypdf_name": "Group016",
+        "choices": {
+            "YES": "/Choice1",
+            "NO": "/Choice2"
+        }
     },
     "livesCovered.spouse.firstNames": {
-        "pypdf_name": "First names_2"
+        "pypdf_name": "Spouse Category"
+    },
+    "livesCovered.spouse.surname": {
+        "pypdf_name": "Surname"
     },
     "livesCovered.spouse.idNumber": {
-        "pypdf_name": "ID Number_2"
-    },
-    "livesCovered.children.0.surname": {
-        "pypdf_name": "Surname_3"
+        "pypdf_name": "D_14",
+        "format": "digits"
     },
     "livesCovered.children.0.firstNames": {
-        "pypdf_name": "First names_3"
+        "pypdf_name": "1"
+    },
+    "livesCovered.children.0.surname": {
+        "pypdf_name": "Surname_2"
     },
     "livesCovered.children.0.idNumber": {
-        "pypdf_name": "ID Number_3"
-    },
-    "livesCovered.children.1.surname": {
-        "pypdf_name": "Surname_4"
+        "pypdf_name": "D_2",
+        "format": "digits"
     },
     "livesCovered.children.1.firstNames": {
-        "pypdf_name": "First names_4"
+        "pypdf_name": "2"
+    },
+    "livesCovered.children.1.surname": {
+        "pypdf_name": "undefined_26"
     },
     "livesCovered.children.1.idNumber": {
-        "pypdf_name": "ID Number_4"
-    },
-    "livesCovered.children.2.surname": {
-        "pypdf_name": "Surname_5"
+        "pypdf_name": "D_3",
+        "format": "digits"
     },
     "livesCovered.children.2.firstNames": {
-        "pypdf_name": "First names_5"
+        "pypdf_name": "3"
+    },
+    "livesCovered.children.2.surname": {
+        "pypdf_name": "undefined_29"
     },
     "livesCovered.children.2.idNumber": {
-        "pypdf_name": "ID Number_5"
-    },
-    "livesCovered.children.3.surname": {
-        "pypdf_name": "Surname_6"
+        "pypdf_name": "D_4",
+        "format": "digits"
     },
     "livesCovered.children.3.firstNames": {
-        "pypdf_name": "First names_6"
+        "pypdf_name": "4"
+    },
+    "livesCovered.children.3.surname": {
+        "pypdf_name": "undefined_32"
     },
     "livesCovered.children.3.idNumber": {
-        "pypdf_name": "ID Number_6"
+        "pypdf_name": "D_5",
+        "format": "digits"
     },
-    "livesCovered.parents.0.surname": {
-        "pypdf_name": "Surname_11"
+    "livesCovered.children.4.firstNames": {
+        "pypdf_name": "5"
+    },
+    "livesCovered.children.4.surname": {
+        "pypdf_name": "undefined_35"
+    },
+    "livesCovered.children.4.idNumber": {
+        "pypdf_name": "D_6",
+        "format": "digits"
+    },
+    "livesCovered.children.5.firstNames": {
+        "pypdf_name": "6"
+    },
+    "livesCovered.children.5.surname": {
+        "pypdf_name": "undefined_38"
+    },
+    "livesCovered.children.5.idNumber": {
+        "pypdf_name": "D_7",
+        "format": "digits"
+    },
+    "livesCovered.children.6.firstNames": {
+        "pypdf_name": "7"
+    },
+    "livesCovered.children.6.surname": {
+        "pypdf_name": "undefined_41"
+    },
+    "livesCovered.children.6.idNumber": {
+        "pypdf_name": "D_8",
+        "format": "digits"
+    },
+    "livesCovered.children.7.firstNames": {
+        "pypdf_name": "8"
+    },
+    "livesCovered.children.7.surname": {
+        "pypdf_name": "Surname_3"
+    },
+    "livesCovered.children.7.idNumber": {
+        "pypdf_name": "D_9",
+        "format": "digits"
     },
     "livesCovered.parents.0.firstNames": {
-        "pypdf_name": "First names_11"
+        "pypdf_name": "1_2"
+    },
+    "livesCovered.parents.0.surname": {
+        "pypdf_name": "undefined_44"
     },
     "livesCovered.parents.0.idNumber": {
-        "pypdf_name": "ID Number_11"
+        "pypdf_name": "D_10",
+        "format": "digits"
     },
-    "beneficiaries.0.surname": {
-        "pypdf_name": "Surname_23"
+    "livesCovered.parents.1.firstNames": {
+        "pypdf_name": "2_2"
+    },
+    "livesCovered.parents.1.surname": {
+        "pypdf_name": "undefined_47"
+    },
+    "livesCovered.parents.1.idNumber": {
+        "pypdf_name": "D_11",
+        "format": "digits"
+    },
+    "livesCovered.parents.2.firstNames": {
+        "pypdf_name": "3_2"
+    },
+    "livesCovered.parents.2.surname": {
+        "pypdf_name": "undefined_50"
+    },
+    "livesCovered.parents.2.idNumber": {
+        "pypdf_name": "D_12",
+        "format": "digits"
+    },
+    "livesCovered.parents.3.firstNames": {
+        "pypdf_name": "4_2"
+    },
+    "livesCovered.parents.3.surname": {
+        "pypdf_name": "Surname_4"
+    },
+    "livesCovered.parents.3.idNumber": {
+        "pypdf_name": "D_13",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.0.firstNames": {
+        "pypdf_name": "1_3"
+    },
+    "livesCovered.widerFamily.0.surname": {
+        "pypdf_name": "undefined_53"
+    },
+    "livesCovered.widerFamily.0.idNumber": {
+        "pypdf_name": "D_15",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.0.relationship": {
+        "pypdf_name": "Relationship"
+    },
+    "livesCovered.widerFamily.1.firstNames": {
+        "pypdf_name": "2_3"
+    },
+    "livesCovered.widerFamily.1.surname": {
+        "pypdf_name": "undefined_54"
+    },
+    "livesCovered.widerFamily.1.idNumber": {
+        "pypdf_name": "D_16",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.1.relationship": {
+        "pypdf_name": "undefined_115"
+    },
+    "livesCovered.widerFamily.2.firstNames": {
+        "pypdf_name": "3_3"
+    },
+    "livesCovered.widerFamily.2.surname": {
+        "pypdf_name": "undefined_55"
+    },
+    "livesCovered.widerFamily.2.idNumber": {
+        "pypdf_name": "D_17",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.2.relationship": {
+        "pypdf_name": "undefined_119"
+    },
+    "livesCovered.widerFamily.3.firstNames": {
+        "pypdf_name": "4_3"
+    },
+    "livesCovered.widerFamily.3.surname": {
+        "pypdf_name": "undefined_56"
+    },
+    "livesCovered.widerFamily.3.idNumber": {
+        "pypdf_name": "D_18",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.3.relationship": {
+        "pypdf_name": "undefined_123"
+    },
+    "livesCovered.widerFamily.4.firstNames": {
+        "pypdf_name": "5_2"
+    },
+    "livesCovered.widerFamily.4.surname": {
+        "pypdf_name": "undefined_57"
+    },
+    "livesCovered.widerFamily.4.idNumber": {
+        "pypdf_name": "D_19",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.4.relationship": {
+        "pypdf_name": "undefined_127"
+    },
+    "livesCovered.widerFamily.5.firstNames": {
+        "pypdf_name": "6_2"
+    },
+    "livesCovered.widerFamily.5.surname": {
+        "pypdf_name": "undefined_58"
+    },
+    "livesCovered.widerFamily.5.idNumber": {
+        "pypdf_name": "D_20",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.5.relationship": {
+        "pypdf_name": "undefined_131"
+    },
+    "livesCovered.widerFamily.6.firstNames": {
+        "pypdf_name": "7_2"
+    },
+    "livesCovered.widerFamily.6.surname": {
+        "pypdf_name": "undefined_59"
+    },
+    "livesCovered.widerFamily.6.idNumber": {
+        "pypdf_name": "D_21",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.6.relationship": {
+        "pypdf_name": "undefined_135"
+    },
+    "livesCovered.widerFamily.7.firstNames": {
+        "pypdf_name": "8_2"
+    },
+    "livesCovered.widerFamily.7.surname": {
+        "pypdf_name": "undefined_60"
+    },
+    "livesCovered.widerFamily.7.idNumber": {
+        "pypdf_name": "D_22",
+        "format": "digits"
+    },
+    "livesCovered.widerFamily.7.relationship": {
+        "pypdf_name": "undefined_139"
     },
     "beneficiaries.0.firstNames": {
-        "pypdf_name": "First names_23"
+        "pypdf_name": "1_4"
+    },
+    "beneficiaries.0.surname": {
+        "pypdf_name": "Surname_5"
     },
     "beneficiaries.0.idNumber": {
-        "pypdf_name": "ID Number_23"
+        "pypdf_name": "D_23",
+        "format": "digits"
+    },
+    "beneficiaries.0.relationship": {
+        "pypdf_name": "Relationship_2"
     },
     "beneficiaries.0.share": {
         "pypdf_name": "Percent"
     },
-    "beneficiaries.1.surname": {
-        "pypdf_name": "Surname_24"
-    },
     "beneficiaries.1.firstNames": {
-        "pypdf_name": "First names_24"
+        "pypdf_name": "2_4"
+    },
+    "beneficiaries.1.surname": {
+        "pypdf_name": "undefined_61"
     },
     "beneficiaries.1.idNumber": {
-        "pypdf_name": "ID Number_24"
+        "pypdf_name": "D_24",
+        "format": "digits"
+    },
+    "beneficiaries.1.relationship": {
+        "pypdf_name": "undefined_144"
     },
     "beneficiaries.1.share": {
-        "pypdf_name": "Percent_2"
+        "pypdf_name": "undefined_146"
     }
 }
