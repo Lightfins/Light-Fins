@@ -3,20 +3,76 @@ import http.server
 import socketserver
 import json
 import os
+import re
 import sys
 
 # Ensure we can import from the execution directory
 sys.path.append(os.getcwd())
 
 try:
-    from execution.application_form import create_application
     from execution.pricing_engine import calculate_total_premium
 except ImportError as e:
     print(f"Error importing application logic: {e}")
-    create_application = None
     calculate_total_premium = None
 
 PORT = 8084
+MAX_WIDER_FAMILY = 8  # Rows on the form
+
+def calculate_principal_premium(data):
+    """
+    Monthly premium for the principal, or "" when it cannot be calculated.
+    Family members are only submitted as counts, and pricing them needs their
+    ages, so applications with family are left blank instead of estimated.
+    """
+    cover = re.sub(r'\D', '', str(data.get('cover', '')))  # "R20,000" or "R20 000"
+    has_family = any(int(count) for count in (data.get('family') or {}).values())
+    if has_family or not cover or not data.get('age') or not calculate_total_premium:
+        return ""
+    premium_info = calculate_total_premium(
+        [{'category': 'principal', 'age': int(data['age']), 'cover_amount': int(cover)}],
+        plan=data.get('plan') or 'value'
+    )
+    return str(int(premium_info['total']))  # No cents: the form has 5 spaces
+
+
+def build_application(data):
+    """
+    Map the prototype's answers { name, age, id, cover, plan, family } to the
+    schema required by mapping.json. Anything the applicant was not asked stays
+    empty, to be completed by hand on the printed form.
+    """
+    first_name, _, surname = data.get('name', '').strip().partition(' ')
+    bank = data.get('bank_details') or {}
+
+    # The prototype sends counts {aunt: 2, gogo: 1}, not names or ID numbers
+    extended_lives = [
+        {"relationship": relation.capitalize()}
+        for relation, count in (data.get('family') or {}).items()
+        if relation not in ('spouse', 'child')  # Their rows have no relationship box
+        for _ in range(int(count))
+    ]
+    if len(extended_lives) > MAX_WIDER_FAMILY:
+        raise ValueError(f"The form has room for {MAX_WIDER_FAMILY} wider family members, but {len(extended_lives)} were submitted")
+
+    return {
+        "policyholder": {
+            "first_names": first_name,
+            "surname": surname,
+            "id_number": data.get('id', ''),
+            "cellphone": data.get('phone', '').replace(' ', ''),  # Remove spaces for PDF limit
+            "email": data.get('email', '')
+        },
+        "payment": {
+            "monthly_premium": calculate_principal_premium(data),
+            "bank_name": bank.get('bank', ''),
+            "account_number": bank.get('accountNumber', ''),
+            "branch_code": bank.get('branchCode', '')
+        },
+        "lives_covered": {
+            "extended": extended_lives
+        }
+    }
+
 
 class SanlamHandler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
@@ -27,133 +83,10 @@ class SanlamHandler(http.server.SimpleHTTPRequestHandler):
             try:
                 data = json.loads(post_data)
                 
-                # --- MAPPING FRONTEND DATA TO BACKEND LOGIC ---
-                # Frontend sends: { name, age, id, cover, plan, signature }
-                
-                name_parts = data.get('name', 'Unknown').split(' ')
-                first_name = name_parts[0]
-                surname = " ".join(name_parts[1:]) if len(name_parts) > 1 else ""
-                
-                applicant = {
-                    'first_names': first_name,
-                    'surname': surname,
-                    'id_number': data.get('id', ''),
-                    'date_of_birth': '1990-01-01', # Mocked for prototype if not asked
-                    'cellphone': data.get('phone', 'N/A'),
-                    'email': 'client@example.com', # Mocked
-                }
-                
-                # Calculate real premium
-                lives_for_calc = []
-                # Principal
-                lives_for_calc.append({
-                    'category': 'principal',
-                    'age': int(data.get('age', 30)),
-                    'cover_amount': int(str(data.get('cover', '20000')).replace('R','').replace(',',''))
-                })
-                
-                # Extended Family
-                if family_data:
-                    for relation, count in family_data.items():
-                        for _ in range(int(count)):
-                            lives_for_calc.append({
-                                'category': 'wider_family' if relation in ['aunt', 'uncle', 'cousin'] else 'parent',
-                                'age': 40, # Placeholder age for extended family if not provided
-                                'cover_amount': 10000
-                            })
+                app_data = build_application(data)
 
-                if calculate_total_premium:
-                    premium_info = calculate_total_premium(lives_for_calc, plan=data.get('plan', 'value'))
-                else:
-                    premium_info = {
-                        'total': 120, # Fallback
-                        'subtotal': 120,
-                        'min_applied': False
-                    }
-                
-                # --- PREPARE DATA FOR PDF FILLER ---
-                # We map the simple frontend data to the complex schema required by mapping.json
-                
-                # Default "N/A" for missing text fields
-                def get_val(key, default=""):
-                    return data.get(key, default)
-
-                app_data = {
-                    "meta": {
-                        "template_version": "July 2020",
-                        "created_at": "2026-01-10",
-                        "reference": f"APP-{get_val('id', '000')[-4:]}"
-                    },
-                    "policyholder": {
-                        "first_names": first_name,
-                        "surname": surname,
-                        "id_number": get_val('id'),
-                        "cellphone": get_val('phone', '0821234567').replace(' ', ''), # Remove spaces for PDF limit
-                        "email": "client@example.com",
-                        "date_of_birth": "1990-01-01", 
-                        "title": "Mr/Ms"
-                    },
-                    "payment": {
-                        "monthly_premium": f"{int(premium_info['total'])}", # Remove cents for space
-                        "payment_method": "DebiCheck",
-                        "bank_name": data.get('bank_details', {}).get('bank', "Standard Bank"),
-                        "account_number": data.get('bank_details', {}).get('accountNumber', "1234567890"),
-                        "branch_code": data.get('bank_details', {}).get('branchCode', "051001"),
-                        "branch_name": "Universal" 
-                    },
-                    "lives_covered": {
-                        "principal": {
-                             "first_names": first_name,
-                             "surname": surname,
-                             "id_number": get_val('id')
-                        },
-                        "spouse": {},
-                        "children": [],
-                        "extended": []
-                    },
-                    "declarations": {
-                        "policyholder_signature_date": "2026-01-11",
-                        "intermediary_signature_date": "2026-01-11"
-                    }
-                }
-
-                # Handle Family Members for PDF
-                # We map the frontend counts {aunt: 2, gogo: 1} to specific entries in the extended list
-                extended_lives = []
-                family_counts = data.get('family', {})
-                
-                # Helper to generate dummy data for testing
-                import random
-                def generate_dummy_id(birth_year):
-                    # YYMMDD SSSS CA Z
-                    y = str(birth_year)[-2:]
-                    m = f"{random.randint(1,12):02d}"
-                    d = f"{random.randint(1,28):02d}"
-                    s = f"{random.randint(0,9999):04d}"
-                    return f"{y}{m}{d}{s}081"
-
-                counter = 1
-                for relation, count in family_counts.items():
-                    try:
-                        count = int(count)
-                    except:
-                        continue
-                        
-                    for i in range(count):
-                        relation_label = relation.capitalize()
-                        # Generate dummy details
-                        extended_lives.append({
-                            "first_names": f"{relation_label} {i+1}",
-                            "surname": surname, # Assuming same surname for demo
-                            "id_number": generate_dummy_id(1960 if relation in ['gogo', 'grandpa'] else 1990),
-                            "relationship": relation_label
-                        })
-                        counter += 1
-
-                app_data["lives_covered"]["extended"] = extended_lives
-                
                 # Save to JSON for the script
-                json_path = os.path.join(os.getcwd(), '.tmp', f"data_{get_val('id')}.json")
+                json_path = os.path.join(os.getcwd(), '.tmp', f"data_{data.get('id', '')}.json")
                 pdf_out_path = os.path.join(os.getcwd(), 'Sanlam_application_filled.pdf') # Overwrite unique for demo
                 
                 # Ensure .tmp exists
@@ -205,8 +138,9 @@ class SanlamHandler(http.server.SimpleHTTPRequestHandler):
         else:
             self.send_error(404, "File not found")
 
-print(f"Sanlam Server running at http://localhost:{PORT}")
-print("Press Ctrl+C to stop")
+if __name__ == "__main__":
+    print(f"Sanlam Server running at http://localhost:{PORT}")
+    print("Press Ctrl+C to stop")
 
-with socketserver.TCPServer(("", PORT), SanlamHandler) as httpd:
-    httpd.serve_forever()
+    with socketserver.TCPServer(("", PORT), SanlamHandler) as httpd:
+        httpd.serve_forever()

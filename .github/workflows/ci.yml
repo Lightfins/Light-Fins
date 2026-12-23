@@ -30,3 +30,18 @@ jobs:
     - name: Build
       working-directory: ./frontend
       run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install Dependencies
+      run: pip install -r backend/requirements.txt
+
+    - name: Submit test applications and read the PDFs back
+      run: python -m unittest discover tests

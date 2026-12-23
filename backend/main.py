@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from typing import List, Optional, Dict
 import os
 from fastapi.responses import FileResponse
-from pdf_service import PDFService
+from pdf_service import FormDataError, PDFService
 
 app = FastAPI(title="Sanlam 16-Page PDF Engine")
 
@@ -42,6 +42,8 @@ async def generate_pdf(data: Dict):
         pdf_service.fill_pdf(data, output_path)
         
         return FileResponse(output_path, media_type='application/pdf', filename=output_filename)
+    except FormDataError as e:
+        raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
